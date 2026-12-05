@@ -105,7 +105,7 @@ class Dataset:
 	geo_lifetime: np.ndarray
 	geo_fraction: np.ndarray
 	avg_lifetime: np.ndarray
-	labels_unique: np.ndarray
+	labels_unique: np.ndarray[int]
 	color: str
 
 	def __init__(self, path:str|Path, channel:int):
@@ -247,7 +247,7 @@ class Dataset:
 			raise ValueError(f"Harmonic {harmonic} outside range")
 		return self.g[idx], self.s[idx]
 
-	def set_labels(self, labels:np.ndarray):
+	def set_labels(self, labels:np.ndarray[int]):
 		"""
 		Set pixel labels and update unique labels.
 		"""
@@ -357,7 +357,9 @@ class Dataset:
 				case MorphFeatureNames.AREA:
 					out.append(float(props.area))
 				case MorphFeatureNames.AXIAL_RATIO:
-					out.append(float(props.axis_minor_length/props.axis_major_length))
+					major = props.axis_major_length
+					# NOTE: Single-pixel regions would raise error for axial ratio
+					out.append(float(props.axis_minor_length / major) if major > 0 else np.nan)
 				case MorphFeatureNames.PERIMETER:
 					out.append(float(props.perimeter))
 				case MorphFeatureNames.CIRCULARITY:
