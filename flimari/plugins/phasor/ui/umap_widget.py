@@ -503,11 +503,11 @@ class UMAPWidget(QWidget):
 			rows = []
 			idx = 0
 			for md in self._workspace.metadata:
-				for i in range(md["count"]):
+				for label in md["labels"]:
 					row = {
-						"name": md["name"],
-						"region": i+1,
 						"group": md["group"],
+						"name": md["name"],
+						"region": label,
 						"umap1": float(self._workspace.umap[idx, 0]),
 						"umap2": float(self._workspace.umap[idx, 1]),
 					}

@@ -33,6 +33,7 @@ class FeatureWorkspace:
 				"group": ds.group,
 				"color": ds.color,
 				"count": len(ds.labels_unique),
+				"labels": np.copy(ds.labels_unique),
 			})
 
 		# Make list of feature names
@@ -66,7 +67,9 @@ class FeatureWorkspace:
 			idx = 0
 			for md in self.metadata:
 				count = md["count"]
-				md["count"] = int(valid[idx:idx + count].sum())
+				keep = valid[idx:idx + count]
+				md["labels"] = [l for l, k in zip(md["labels"], keep) if k]
+				md["count"] = len(md["labels"])
 				idx += count
 
 	def del_attr(self, attr:str):
